@@ -1,0 +1,86 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <title>NOVA VIDEO AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo">✦ NOVA VIDEO AI</div>
+    <span class="status">CREATIVE STUDIO</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR IMAGINATION, IN MOTION</p>
+      <h1>Make your next<br><span>scene legendary.</span></h1>
+      <p>Imagine it. Direct it. Prepare it for AI video generation.</p>
+    </section>
+
+    <section class="studio">
+      <p class="eyebrow">01 / CREATE</p>
+      <h2>Start with an idea</h2>
+
+      <label for="prompt">Describe your video</label>
+      <textarea id="prompt" maxlength="1200" placeholder="An anime traveller walks through a neon-lit Tokyo street in the rain..."></textarea>
+
+      <div class="settings">
+        <div>
+          <label for="style">Visual style</label>
+          <select id="style">
+            <option>Cinematic anime</option>
+            <option>Photorealistic cinematic</option>
+            <option>Stylized 3D animation</option>
+            <option>Dreamlike illustration</option>
+          </select>
+        </div>
+        <div>
+          <label for="ratio">Aspect ratio</label>
+          <select id="ratio">
+            <option>16:9</option>
+            <option>9:16</option>
+            <option>1:1</option>
+          </select>
+        </div>
+        <div>
+          <label for="duration">Duration</label>
+          <select id="duration">
+            <option>5 seconds</option>
+            <option>8 seconds</option>
+            <option>10 seconds</option>
+            <option>15 seconds</option>
+          </select>
+        </div>
+        <div>
+          <label for="camera">Camera</label>
+          <select id="camera">
+            <option>Tracking shot</option>
+            <option>Slow push-in</option>
+            <option>Wide establishing shot</option>
+            <option>Orbit shot</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="enhance">✦ Enhance prompt</button>
+      <button id="build">Build my video prompt ↗</button>
+      <p class="note">Preview version: video rendering will be connected later.</p>
+    </section>
+
+    <section class="output hidden" id="output">
+      <p class="eyebrow">02 / YOUR DIRECTION</p>
+      <h2>Your generation prompt</h2>
+      <pre id="result"></pre>
+      <button id="copy">Copy prompt</button>
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <footer>NOVA VIDEO AI · PREVIEW 0.1</footer>
+  <script src="app.js"></script>
+</body>
+</html>
