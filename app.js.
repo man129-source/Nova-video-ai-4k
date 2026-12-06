@@ -1,0 +1,60 @@
+
+const promptInput = document.querySelector("#prompt");
+const output = document.querySelector("#output");
+const result = document.querySelector("#result");
+const message = document.querySelector("#message");
+
+document.querySelector("#enhance").addEventListener("click", () => {
+  const idea = promptInput.value.trim();
+
+  if (!idea) {
+    promptInput.focus();
+    promptInput.placeholder = "Write your video idea first!";
+    return;
+  }
+
+  promptInput.value =
+    idea.replace(/\s+/g, " ").replace(/[.!?]*$/, "") +
+    ". Detailed environment, expressive atmosphere, smooth natural movement, cinematic lighting and consistent characters.";
+});
+
+document.querySelector("#build").addEventListener("click", () => {
+  const idea = promptInput.value.trim();
+
+  if (!idea) {
+    promptInput.focus();
+    promptInput.placeholder = "Describe your video idea first!";
+    return;
+  }
+
+  const style = document.querySelector("#style").value;
+  const ratio = document.querySelector("#ratio").value;
+  const duration = document.querySelector("#duration").value;
+  const camera = document.querySelector("#camera").value;
+
+  result.textContent = [
+    "NOVA VIDEO AI — GENERATION PROMPT",
+    "",
+    "SCENE: " + idea,
+    "",
+    "VISUAL STYLE: " + style,
+    "CAMERA: " + camera,
+    "ASPECT RATIO: " + ratio,
+    "DURATION: " + duration,
+    "",
+    "QUALITY: Detailed environment, consistent characters, coherent lighting, smooth motion and cinematic composition."
+  ].join("\n");
+
+  output.classList.remove("hidden");
+  message.textContent = "";
+  output.scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelector("#copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(result.textContent);
+    message.textContent = "✓ Prompt copied!";
+  } catch {
+    message.textContent = "Select the prompt above and copy it manually.";
+  }
+});
