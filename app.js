@@ -1,60 +1,46 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  const promptInput = document.getElementById("prompt");
+  const prompt = document.getElementById("prompt");
   const output = document.getElementById("output");
-  const enhanceBtn = document.getElementById("enhance");
-  const buildBtn = document.getElementById("build");
-  const copyBtn = document.getElementById("copy");
+  const result = document.getElementById("result");
+  const message = document.getElementById("message");
 
-  if (enhanceBtn) {
-    enhanceBtn.addEventListener("click", () => {
-      if (!promptInput || !promptInput.value.trim()) {
-        alert("Enter a video idea first!");
-        return;
-      }
+  document.getElementById("enhance").onclick = () => {
+    if (!prompt.value.trim()) {
+      alert("Enter a video idea first!");
+      return;
+    }
 
-      promptInput.value =
-        promptInput.value.trim() +
-        ", cinematic 4K quality, detailed visuals, smooth motion, professional lighting";
-    });
-  }
+    prompt.value +=
+      ", cinematic lighting, smooth motion, detailed visuals";
+  };
 
-  if (buildBtn) {
-    buildBtn.addEventListener("click", () => {
-      if (!promptInput || !promptInput.value.trim()) {
-        alert("Enter a video idea first!");
-        return;
-      }
+  document.getElementById("build").onclick = () => {
+    if (!prompt.value.trim()) {
+      alert("Enter a video idea first!");
+      return;
+    }
 
-      const result =
-        "Create a cinematic 4K video:\n\n" +
-        promptInput.value.trim() +
-        "\n\nQuality: 4K UHD\nStyle: Cinematic\nMotion: Smooth\nLighting: Professional";
+    result.textContent =
+      "Create a high-quality AI video:\n\n" +
+      prompt.value.trim() +
+      "\n\nStyle: " + document.getElementById("style").value +
+      "\nAspect Ratio: " + document.getElementById("ratio").value +
+      "\nDuration: " + document.getElementById("duration").value +
+      "\nCamera: " + document.getElementById("camera").value +
+      "\nQuality: 4K UHD\nMotion: Smooth";
 
-      if (output) {
-        output.value = result;
-        output.textContent = result;
-      } else {
-        alert(result);
-      }
-    });
-  }
+    output.classList.remove("hidden");
+    output.scrollIntoView({ behavior: "smooth" });
+    message.textContent = "Your prompt is ready!";
+  };
 
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const text = output?.value || output?.textContent || "";
-
-      if (!text.trim()) {
-        alert("Generate a prompt first!");
-        return;
-      }
-
-      try {
-        await navigator.clipboard.writeText(text);
-        alert("Prompt copied!");
-      } catch {
-        alert("Copy is unavailable. Please select and copy the text manually.");
-      }
-    });
-  }
+  document.getElementById("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(result.textContent);
+      message.textContent = "Prompt copied!";
+    } catch {
+      message.textContent = "Please copy the prompt manually.";
+    }
+  };
 });
